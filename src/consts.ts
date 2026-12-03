@@ -13,7 +13,7 @@ export const SITE: Site = {
 
 export const LAB_URL = 'https://lab.warwick.ai'
 
-export const EDUCATION_EVENTS = ['Intro to ML/AI', 'Intro to Python']
+export const EDUCATION_EVENTS = ['Intro to ML/AI', 'Intro to Python', 'pandas Crash Course']
 
 export const NAV_LINKS: NavLink[] = [
   {
