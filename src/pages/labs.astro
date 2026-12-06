@@ -1,0 +1,27 @@
+---
+import Breadcrumbs from '@/components/Breadcrumbs.astro'
+import Labs from '@/components/Labs.astro'
+import PageHead from '@/components/PageHead.astro'
+import Layout from '@/layouts/Layout.astro'
+---
+
+<Layout class="max-w-3xl">
+  <PageHead
+    slot="head"
+    title="Labs"
+    description="Warwick AI Labs: a student research group doing real research with guidance from professors at the University of Warwick."
+  />
+  <Breadcrumbs items={[{ label: 'Labs', icon: 'lucide:flask-conical' }]} />
+
+  <section class="flex flex-col gap-6">
+    <Labs />
+    <div class="flex flex-col gap-3 text-center">
+      <h1 class="text-2xl font-medium sm:text-3xl">Warwick AI Labs</h1>
+      <p class="text-muted-foreground mx-auto max-w-xl">
+        Warwick AI Labs is the upcoming research arm of Warwick AI: students
+        working on real research projects, with support and guidance from
+        professors in the department.
+      </p>
+    </div>
+  </section>
+</Layout>

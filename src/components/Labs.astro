@@ -1,0 +1,72 @@
+---
+import { Button } from '@/components/ui/button'
+import { H, PAD, W } from '@/lib/labs/glyph'
+import { Icon } from 'astro-icon/components'
+
+// The canvas keeps a blank margin of PAD around the letters; the controls sit
+// half way up into it, their last icon (6px in from its button) flush with the i
+const margin = (PAD / (W + 2 * PAD)) * 100
+---
+
+<div data-labs class="group flex flex-col">
+  <canvas
+    data-labs-canvas
+    role="img"
+    aria-label="Warwick AI Labs logo"
+    class="w-full cursor-pointer touch-pan-y"
+    style={`aspect-ratio: ${W + 2 * PAD} / ${H + 2 * PAD}`}></canvas>
+  <span data-labs-live class="sr-only" aria-live="polite"></span>
+  <div
+    class="text-muted-foreground flex items-center self-end text-[11px]"
+    style={`margin-top: ${-margin / 2}%; padding-right: calc(${margin}% - 6px)`}
+  >
+    <span data-labs-name class="mr-1"></span>
+    <Button
+      data-labs-prev
+      variant="ghost"
+      size="icon"
+      className="size-6"
+      aria-label="Previous style"
+    >
+      <Icon name="lucide:chevron-left" class="size-3.5" />
+    </Button>
+    <Button
+      data-labs-next
+      variant="ghost"
+      size="icon"
+      className="size-6"
+      aria-label="Next style"
+    >
+      <Icon name="lucide:chevron-right" class="size-3.5" />
+    </Button>
+    <Button
+      data-labs-toggle
+      variant="ghost"
+      size="icon"
+      className="size-6"
+      aria-label="Pause"
+    >
+      <Icon name="lucide:pause" class="size-3 group-data-paused:hidden" />
+      <Icon name="lucide:play" class="hidden size-3 group-data-paused:block" />
+    </Button>
+  </div>
+</div>
+
+<script>
+  import { startLabs } from '@/lib/labs/engine'
+
+  // The router runs this once; the listeners then start and stop the logo
+  // on every page change, so only one copy ever draws
+  let stop: (() => void) | undefined
+
+  document.addEventListener('astro:page-load', () => {
+    stop?.()
+    const root = document.querySelector<HTMLElement>('[data-labs]')
+    stop = root ? startLabs(root) : undefined
+  })
+
+  document.addEventListener('astro:before-swap', () => {
+    stop?.()
+    stop = undefined
+  })
+</script>
