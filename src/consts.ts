@@ -11,7 +11,7 @@ export const SITE: Site = {
   postsPerPage: 5,
 }
 
-export const EDU_URL = 'https://lab.warwick.ai'
+export const WORKSHOP_URL = 'https://edu.warwick.ai'
 
 export const EDUCATION_EVENTS = ['Intro to ML/AI', 'Intro to Python', 'pandas Crash Course']
 
@@ -29,8 +29,8 @@ export const NAV_LINKS: NavLink[] = [
     label: 'courses',
   },
   {
-    href: EDU_URL,
-    label: 'edu',
+    href: WORKSHOP_URL,
+    label: 'workshop',
     liveDuring: EDUCATION_EVENTS,
   },
   {
