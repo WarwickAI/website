@@ -9,11 +9,12 @@ const margin = (PAD / (W + 2 * PAD)) * 100
 ---
 
 <div data-labs class="group flex flex-col">
+  {/* Chrome draws canvas text with the page's inherited letter-spacing */}
   <canvas
     data-labs-canvas
     role="img"
     aria-label="Warwick AI Labs logo"
-    class="w-full cursor-pointer touch-pan-y"
+    class="w-full cursor-pointer touch-pan-y tracking-normal"
     style={`aspect-ratio: ${W + 2 * PAD} / ${H + 2 * PAD}`}></canvas>
   <span data-labs-live class="sr-only" aria-live="polite"></span>
   <div
